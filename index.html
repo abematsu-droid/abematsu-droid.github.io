@@ -4,12 +4,17 @@
 <meta charset="utf-8">
 <title>照合ページへ移動します</title>
 <script>
-var id = new URLSearchParams(location.search).get(id) || ;
 var base = 'https://script.google.com/macros/s/AKfycbygHGK_BDbfterGAMgiHmEvktUxDm6EfoX1ySh_NuMbKh6yfj-DiXt1nLPCCzeZAISdgg/exec';
-location.replace(id ? base + '?id=' + encodeURIComponent(id) : base);
+var id = new URLSearchParams(location.search).get('id') || '';
+var url = id ? base + '?id=' + encodeURIComponent(id) : base;
+document.addEventListener('DOMContentLoaded', function () {
+  var a = document.getElementById('go');
+  if (a) { a.href = url; }
+});
+location.replace(url);
 </script>
 </head>
 <body>
-<p>照合ページへ移動します。自動で移動しない場合は<a href="https://script.google.com/macros/s/AKfycbygHGK_BDbfterGAMgiHmEvktUxDm6EfoX1ySh_NuMbKh6yfj-DiXt1nLPCCzeZAISdgg/exec">こちら</a>を押してください。</p>
+<p>照合ページへ移動します。自動で移動しない場合は<a id="go" href="https://script.google.com/macros/s/AKfycbygHGK_BDbfterGAMgiHmEvktUxDm6EfoX1ySh_NuMbKh6yfj-DiXt1nLPCCzeZAISdgg/exec">こちら</a>を押してください。</p>
 </body>
 </html>
